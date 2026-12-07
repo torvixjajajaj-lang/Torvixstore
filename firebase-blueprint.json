@@ -1,0 +1,467 @@
+{
+  "entities": {
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized store administrator record for RBAC.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 120,
+          "description": "Verified Google account email of the administrator."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"],
+          "description": "Assigned role."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when admin access was granted."
+        }
+      },
+      "required": ["email", "role", "createdAt"]
+    },
+    "AdminSecurity": {
+      "title": "AdminSecurity",
+      "description": "PIN code configuration protecting the hidden #admin console.",
+      "type": "object",
+      "properties": {
+        "adminPin": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 12,
+          "pattern": "^[0-9]+$",
+          "description": "Numeric PIN required after Google admin login."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last PIN update."
+        }
+      },
+      "required": ["adminPin", "updatedAt"]
+    },
+    "StoreSettings": {
+      "title": "StoreSettings",
+      "description": "Global Venezuelan exchange rate, delivery hours, and local bank payment receiving accounts.",
+      "type": "object",
+      "properties": {
+        "exchangeRateBs": {
+          "type": "number",
+          "description": "Current VES per 1 USD exchange rate."
+        },
+        "rateLabel": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60,
+          "description": "Label describing the applied rate."
+        },
+        "whatsappNumber": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 25,
+          "pattern": "^[0-9+]+$",
+          "description": "Store WhatsApp number for direct delivery support."
+        },
+        "pagoMovilBank": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Receiving bank name for Pago Movil."
+        },
+        "pagoMovilId": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 25,
+          "description": "Cedula or RIF for Pago Movil."
+        },
+        "pagoMovilPhone": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 25,
+          "description": "Phone number registered for Pago Movil."
+        },
+        "transferBank": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Receiving bank name for national bank transfers."
+        },
+        "transferAccount": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 35,
+          "description": "20-digit Venezuelan bank account number."
+        },
+        "transferHolder": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "description": "Account holder full name."
+        },
+        "transferId": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 25,
+          "description": "Account holder Cedula or RIF."
+        },
+        "deliveryEstimate": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Estimated delivery window displayed to customers."
+        },
+        "businessHours": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "description": "Store operating hours displayed to customers."
+        },
+        "rateMode": {
+          "type": "string",
+          "enum": ["auto", "manual"],
+          "description": "Whether exchange rate updates automatically via API or uses manual admin override."
+        },
+        "rateSource": {
+          "type": "string",
+          "enum": ["paralelo", "oficial"],
+          "description": "Preferred live Venezuelan exchange rate feed when rateMode is auto."
+        },
+        "lastRateSyncAt": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "ISO timestamp of the latest exchange rate synchronization."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update."
+        }
+      },
+      "required": [
+        "exchangeRateBs",
+        "rateLabel",
+        "whatsappNumber",
+        "pagoMovilBank",
+        "pagoMovilId",
+        "pagoMovilPhone",
+        "transferBank",
+        "transferAccount",
+        "transferHolder",
+        "transferId",
+        "updatedAt"
+      ]
+    },
+    "CatalogProduct": {
+      "title": "CatalogProduct",
+      "description": "Game currency or streaming platform recharge product.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Platform or game title."
+        },
+        "slug": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60,
+          "pattern": "^[a-z0-9-]+$",
+          "description": "URL-safe identifier."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["game", "streaming"],
+          "description": "Product category."
+        },
+        "currencyUnit": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40,
+          "description": "Unit name."
+        },
+        "identifierLabel": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60,
+          "description": "Input prompt for player ID or delivery email."
+        },
+        "identifierPlaceholder": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Placeholder text for identifier input."
+        },
+        "requiresServer": {
+          "type": "boolean",
+          "description": "Whether the game requires specifying a server or region."
+        },
+        "serverLabel": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "Label for optional server field."
+        },
+        "description": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 240,
+          "description": "Short product summary."
+        },
+        "imageKey": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60,
+          "description": "Visual key mapping to generated artwork."
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Optional custom image URL configured by Admin."
+        },
+        "accentHex": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 12,
+          "description": "Hex accent color."
+        },
+        "active": {
+          "type": "boolean",
+          "description": "Whether product is visible to customers."
+        },
+        "packages": {
+          "type": "array",
+          "description": "Bounded list of up to 12 recharge tiers."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last modification."
+        }
+      },
+      "required": [
+        "name",
+        "slug",
+        "category",
+        "currencyUnit",
+        "identifierLabel",
+        "identifierPlaceholder",
+        "description",
+        "imageKey",
+        "accentHex",
+        "active",
+        "packages",
+        "updatedAt"
+      ]
+    },
+    "TopUpOrder": {
+      "title": "TopUpOrder",
+      "description": "Customer recharge order paid in Venezuelan Bolivares via Pago Movil or Transfer.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Authenticated customer Firebase UID."
+        },
+        "userEmail": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 120,
+          "description": "Customer verified email."
+        },
+        "userName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Customer display name."
+        },
+        "productId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Referenced catalog product document ID."
+        },
+        "productName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Snapshot of product name."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["game", "streaming"],
+          "description": "Product category."
+        },
+        "packageId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Selected package ID."
+        },
+        "packageLabel": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Selected package label."
+        },
+        "playerIdentifier": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "Player ID, username, or streaming account email."
+        },
+        "accountServer": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Optional game server or region."
+        },
+        "amountUsd": {
+          "type": "number",
+          "description": "Package base price in USD."
+        },
+        "exchangeRateUsed": {
+          "type": "number",
+          "description": "VES/USD rate locked at order creation."
+        },
+        "amountBs": {
+          "type": "number",
+          "description": "Total amount payable in VES (Bs.)."
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["pago_movil", "transferencia"],
+          "description": "Local Venezuelan payment method used."
+        },
+        "referenceNumber": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 30,
+          "pattern": "^[A-Z0-9-]+$",
+          "description": "Normalized uppercase bank payment reference number."
+        },
+        "senderBank": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60,
+          "description": "Customer issuing bank."
+        },
+        "senderPhone": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 25,
+          "description": "Customer Pago Movil phone."
+        },
+        "whatsappContact": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 25,
+          "description": "Customer WhatsApp contact number."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "verifying", "completed", "rejected"],
+          "description": "Order verification and fulfillment state."
+        },
+        "deliveryNote": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Pin code, confirmation note, or rejection reason set by admin."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last status update."
+        }
+      },
+      "required": [
+        "userId",
+        "userEmail",
+        "userName",
+        "productId",
+        "productName",
+        "category",
+        "packageId",
+        "packageLabel",
+        "playerIdentifier",
+        "amountUsd",
+        "exchangeRateUsed",
+        "amountBs",
+        "paymentMethod",
+        "referenceNumber",
+        "senderBank",
+        "senderPhone",
+        "status",
+        "deliveryNote",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UsedReference": {
+      "title": "UsedReference",
+      "description": "Unique reference lock preventing duplicate bank reference submissions.",
+      "type": "object",
+      "properties": {
+        "orderId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Associated order ID."
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Submitter Firebase UID."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of reservation."
+        }
+      },
+      "required": ["orderId", "userId", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Administrator registry for RBAC verification."
+    },
+    "/adminConfig/{configId}": {
+      "schema": { "$ref": "#/entities/AdminSecurity" },
+      "description": "Admin-only security configuration (doc: security) storing PIN."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/StoreSettings" },
+      "description": "Global store exchange rate, hours, and Venezuelan bank details (doc: storeConfig)."
+    },
+    "/catalog/{productId}": {
+      "schema": { "$ref": "#/entities/CatalogProduct" },
+      "description": "Games and streaming platforms available for top-up."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/TopUpOrder" },
+      "description": "Customer recharge orders with PII scoped to owner and admins."
+    },
+    "/usedReferences/{refKey}": {
+      "schema": { "$ref": "#/entities/UsedReference" },
+      "description": "Atomic uniqueness lock preventing duplicate payment references."
+    }
+  }
+}

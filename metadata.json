@@ -1,0 +1,6 @@
+{
+  "name": "TorvixStore — Recargas Gamer y Streaming en Venezuela",
+  "description": "TorvixStore: recargas gamer y streaming en Venezuela en Bolívares. Free Fire, Roblox, Fortnite, COD Mobile, Netflix, Twitch y Kick con Pago Móvil y Transferencia.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
